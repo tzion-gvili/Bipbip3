@@ -21,6 +21,7 @@
     </button>
     <div class="top-actions">
       <div class="star-total" title="כל הכוכבים שאספתם">⭐ <span id="starTotal">0</span></div>
+      <button id="shareBtn" class="icon-btn" title="שלח לחבר">📤</button>
       <button id="muteBtn" class="icon-btn" title="צליל">🔊</button>
     </div>
   </header>
@@ -29,6 +30,7 @@
 
   <footer class="site-footer">
     <span class="ltr">TgSofts</span> · <a class="ltr" href="tel:0525914007">0525914007</a>
+    <a class="ltr" href="https://tzion-gvili.github.io/Gandalf3/" target="_blank" rel="noopener" style="opacity: 0.75; text-decoration: none; border-bottom: 1px dotted currentColor;">next</a>
     <div class="src-note">השאלות והתשובות: מאגר השאלות של החינוך התעבורתי, משרד החינוך (תשפ"ד, מאי 2024)</div>
   </footer>
 
@@ -49,5 +51,24 @@
   <script src="blitz.js?v=1"></script>
   <script src="brake.js?v=1"></script>
   <script>Bank.init(); App.start();</script>
+    <script>
+    document.getElementById('shareBtn')?.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Bipbip3 – לומדים תיאוריה בכיף',
+        text: 'היי! בוא לתרגל איתי תיאוריה בחינם ובכיף באפליקציית Bipbip3 🚗💨',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (err) {}
+      } else {
+        const whatsappUrl = `https://wa.me{encodeURIComponent(shareData.text + ' ' + shareData.url)}`;
+        window.open(whatsappUrl, '_blank');
+      }
+    });
+  </script>
+
 </body>
 </html>
